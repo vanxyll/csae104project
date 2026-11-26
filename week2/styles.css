@@ -1,11 +1,13 @@
 :root {
-  --brand: green;
+  --brand: #c12035;
   --brand-soft: #e0ecf8;
   --surface: #ffffff;
   --page: #f4f7fa;
   --text: #1f2933;
   --border: #d9e2ec;
   --radius: 20px;
+  --button: #1955ae;
+  --header: linear-gradient(to right, #c12035, #7a0d1e)
 }
 
 * { box-sizing: border-box; }
@@ -62,6 +64,12 @@ nav li {
   margin-right: 16px; 
 }
 
+nav li a { 
+  text-decoration: none; 
+  color: var(--surface); 
+  font-weight: bold; 
+}
+
 table { 
   border-collapse: collapse; 
   width: 100%; 
@@ -91,13 +99,16 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--brand);
 }
 
 button {
-  background: var(--brand);
-  color: white;
-  border: 0;
+  background: transparent;
+  color: black;
+  border: 1px solid var(--button);
   border-radius: 10px;
   padding: 10px 20px;
   font: inherit;
   cursor: pointer;
 }
-button:hover { background: #163b69; }
+button:hover { 
+  background: var(--button);
+  color: white; 
+}
 
