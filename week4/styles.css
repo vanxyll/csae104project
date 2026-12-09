@@ -1,0 +1,382 @@
+:root {
+  --brand: #2060c1;
+  --brand-soft: #e0ecf8;
+  --surface: #ffffff;
+  --page: #f4f7fa;
+  --text: #1f2933;
+  --border: #d9e2ec;
+  --radius: 20px;
+  --button: #1955ae;
+  --header: linear-gradient(to right, #2060c1, #0d267a);
+  --th-color: #255ee3;
+  --gold: goldenrod;
+}
+
+[data-theme="dark"] {
+  --surface: #1e2530;
+  --page: #121820;
+  --text: #e4e9f0;
+  --border: #35404f;
+  --button: #4d8be8;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+}
+
+header {
+  background: var(--header);
+  color: white;
+  padding: 16px 24px;
+  border-bottom: 5px solid var(--gold);
+
+}
+
+header img {
+  height: calc(56px - 20px * var(--scroll-progress, 0));
+  border-radius: 50%;
+}
+
+#logo {
+  height: 100px;
+  width: 100px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+
+
+header h1 {
+  font-size: calc(1.5rem - 0.5rem * var(--scroll-progress, 0));
+  margin: 0;
+  align-self: left;
+}
+
+main {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.notice {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.tag {
+  background: var(--th-color);
+  color: white;
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 0.85rem;
+}
+
+footer {
+  text-align: center;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  display: inline-block;
+  margin-right: 16px;
+}
+
+nav li a {
+  text-decoration: none;
+  color: var(--surface);
+  font-weight: bold;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: var(--th-color);
+  color: var(--page);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--brand);
+}
+
+button {
+  background: transparent;
+  color: black;
+  border: 1px solid var(--button);
+  border-radius: 10px;
+  padding: 10px 20px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--button);
+  color: white;
+}
+
+/* Week 3 additional styles */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  display: table;
+  overflow-x: auto;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+header {
+  position: sticky;
+  top: 0;            /* stays at the top while the page scrolls */
+}
+.badge {
+  position: absolute; /* placed against the nearest positioned ancestor */
+  top: 8px;
+  right: 8px;
+}
+/*.notice { position: relative; }  make .notice the reference for .badge */
+
+.toolbar {
+  display: flex;
+  flex-direction: row;             /* row is the default; column stacks the items */
+  gap: 12px;                       /* space between the items */
+  justify-content: space-between;  /* spread the items along the main direction */
+  align-items: center;             /* centre them across it */
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+main {
+  max-width: 720px;   /* never wider than this, but shrinks on small screens */
+  margin: 24px auto;
+}
+
+@media (max-width: 600px) {
+  main { margin: 12px auto; }   /* applies only on screens 600px wide or narrower */
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  margin-right: 0;
+}
+
+main {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.notices {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr; /* phone: one column */
+}
+
+.notice {
+  margin-bottom: 5px;
+}
+
+/* base styles: phone first */
+.notices { display: grid; gap: 16px; }
+
+/* tablet and up */
+@media (min-width: 600px) {
+  .notices { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* desktop */
+@media (min-width: 960px) {
+  .notices { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Week 4 additional styles */
+.screen.hidden { display: none; }
+
+.screen {
+  min-height: 100vh;
+  display: grid;
+  gap: 1rem;
+  place-content: center;
+  justify-items: center;
+}
+
+#splash {
+  transition: opacity 0.5s ease;
+}
+
+#splash.fade-out {
+  opacity: 0;
+}
+
+.logo { font-size: 3rem; margin: 0; }
+
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: #2060c1;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Home screen: normal page layout, not a centered screen */
+#home:not(.hidden) {
+  align-content: start;
+  justify-content: stretch;
+  justify-items: stretch;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+#home:not(.hidden) {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#home main { width: 100%; }
+
+/* Nav login/logout button, readable on the red header */
+#navLogin {
+  color: white;
+  border-color: white;
+  font-size: 10px;
+}
+
+#navLogin:hover {
+  background: white;
+  color: var(--text);
+}
+
+#navdarkMode {
+  color: white;
+  border-color: white;
+  font-size: 10px;
+}
+
+#navdarkMode:hover {
+
+  background: white;
+  color: var(--text);
+}
+
+/* Login and register screens: white background */
+.auth {
+  background: #ffffff;
+}
+
+.card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  width: min(90vw, 340px);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 { margin: 0 0 0.25rem; }
+
+.card button {
+  background: var(--button);
+  color: white;
+}
+
+.card button:hover {
+  background: #0f3d80;
+}
+
+.card a {
+  color: var(--button);
+  font-size: 0.95rem;
+}
+
+.message {
+  margin: 0;
+  color: #c92a2a;
+  min-height: 1.5em;
+}
+
+/* nav links: was var(--surface), which turns dark in dark mode */
+nav li a { color: white; }
+
+/* table header text: was var(--page) */
+th { color: white; }
+
+/* default buttons: was color: black */
+button { color: var(--text); }
+
+/* inputs need to follow the theme too */
+input, select, textarea {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* login/register screens: was #ffffff */
+.auth { background: var(--surface); }
+.card { background: var(--surface); }

@@ -1,5 +1,5 @@
 :root {
-  --brand: #c12035;
+  --brand: #2060c1;
   --brand-soft: #e0ecf8;
   --surface: #ffffff;
   --page: #f4f7fa;
@@ -7,8 +7,9 @@
   --border: #d9e2ec;
   --radius: 20px;
   --button: #1955ae;
-  --header: linear-gradient(to right, #c12035, #7a0d1e);
+  --header: linear-gradient(to right, #2060c1, #0d267a);
   --th-color: #255ee3;
+  --gold: goldenrod;
 }
 
 * { box-sizing: border-box; }
@@ -30,10 +31,12 @@ header {
   background: var(--header);
   color: white;
   padding: 16px 24px;
-}
+  border-bottom: 5px solid var(--gold);
+} 
 
 header img{
     height: calc(56px - 20px * var(--scroll-progress, 0));
+    border-radius: 50%;
 }
 
 header h1 {
